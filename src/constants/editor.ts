@@ -66,6 +66,17 @@ export const GRADIENTS: GradientPreset[] = [
   { id: 'g46', colors: ['#3e5151', '#decba4'], label: 'Safari' },
   { id: 'g47', colors: ['#c9d6ff', '#e2e2e2'], label: 'Neblina' },
   { id: 'g48', colors: ['#ffe259', '#ffa751'], label: 'Manga' },
+  // New gradients
+  { id: 'g49', colors: ['#b8860b', '#cd853f'], label: 'Cobre' },
+  { id: 'g50', colors: ['#87ae73', '#c8d5b9'], label: 'Sage' },
+  { id: 'g51', colors: ['#ffb3ba', '#ffdfba'], label: 'Blush' },
+  { id: 'g52', colors: ['#e8f4f8', '#a8d8ea'], label: 'Arctic' },
+  { id: 'g53', colors: ['#3d1c02', '#6f4e37'], label: 'Espresso' },
+  { id: 'g54', colors: ['#134e5e', '#71b280'], label: 'Lush Forest' },
+  { id: 'g55', colors: ['#2b5876', '#4e4376'], label: 'Metallic Blue' },
+  { id: 'g56', colors: ['#ff512f', '#f09819'], label: 'Sunrise' },
+  { id: 'g57', colors: ['#00b4db', '#b2fefa'], label: 'Neo Mint' },
+  { id: 'g58', colors: ['#f4a7b9', '#c94b7b'], label: 'Rose' },
 ]
 
 export const SOLID_COLORS: string[] = [
@@ -135,6 +146,13 @@ export const PATTERNS: PatternPreset[] = [
   { id: 'p26', label: 'Diagonal Light', svg: '<path d="M 0 10 L 10 0" />', bgColor: '#fff8e1', patternColor: 'rgba(0,0,0,0.06)' },
   { id: 'p27', label: 'Waves Light', svg: '<path d="M 0 5 Q 2.5 0 5 5 Q 7.5 10 10 5" fill="none" />', bgColor: '#e8f5e9', patternColor: 'rgba(0,0,0,0.06)' },
   { id: 'p28', label: 'Diamonds Light', svg: '<path d="M 5 0 L 10 5 L 5 10 L 0 5 Z" fill="none" />', bgColor: '#e3f2fd', patternColor: 'rgba(0,0,0,0.06)' },
+  // New patterns
+  { id: 'p-new-1', label: 'Confetti', svg: '<circle cx="2" cy="3" r="1"/><circle cx="7" cy="8" r="0.8"/><circle cx="5" cy="1" r="0.6"/>', bgColor: '#1a1a2e', patternColor: '#ffffff22' },
+  { id: 'p-new-2', label: 'Ondas', svg: '<path d="M0,5 Q2.5,2 5,5 Q7.5,8 10,5" fill="none" stroke-width="0.5"/>', bgColor: '#0d1b2a', patternColor: '#ffffff18' },
+  { id: 'p-new-3', label: 'Escamas', svg: '<path d="M0,10 A5,5 0 0,1 5,5 A5,5 0 0,1 10,10" fill="none" stroke-width="0.4"/><path d="M5,10 A5,5 0 0,1 10,5" fill="none" stroke-width="0.4"/>', bgColor: '#1b2838', patternColor: '#ffffff15' },
+  { id: 'p-new-4', label: 'Folhas', svg: '<path d="M2,8 Q5,2 8,8" fill="none" stroke-width="0.5"/><path d="M5,2 L5,8" fill="none" stroke-width="0.3"/>', bgColor: '#0a2e1a', patternColor: '#43e97b20' },
+  { id: 'p-new-5', label: 'Triangulos', svg: '<path d="M5,1 L9,9 L1,9 Z" fill="none" stroke-width="0.4"/>', bgColor: '#2d1b4e', patternColor: '#a855f720' },
+  { id: 'p-new-6', label: 'Arcos', svg: '<path d="M0,10 A10,10 0 0,1 10,0" fill="none" stroke-width="0.5"/>', bgColor: '#1a1a2e', patternColor: '#667eea20' },
 ]
 
 export const FONTS: FontPreset[] = [
@@ -205,6 +223,18 @@ export const SHAPES = [
   { type: 'lightning' as const, label: 'Raio' },
   { type: 'wave' as const, label: 'Onda' },
   { type: 'gear' as const, label: 'Engrenagem' },
+  // Frames
+  { type: 'frame_square' as const, label: 'Frame Quadrado' },
+  { type: 'frame_circle' as const, label: 'Frame Circular' },
+  // Dividers
+  { type: 'divider_line' as const, label: 'Divisor Linha' },
+  { type: 'divider_dots' as const, label: 'Divisor Pontos' },
+  // Containers (ticket, tag)
+  { type: 'ticket' as const, label: 'Ingresso' },
+  { type: 'tag' as const, label: 'Etiqueta' },
+  // Decorations
+  { type: 'flower' as const, label: 'Flor' },
+  { type: 'corner_bracket' as const, label: 'Colchete' },
 ]
 
 export const STICKERS = [
