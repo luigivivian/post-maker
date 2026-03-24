@@ -15,11 +15,11 @@
 6. Emojis estilo iOS/Apple
 7. Pincel Mágico aprimorado — mais padrões, categorias, modelos profissionais
 
-**Plans:** 2/5 plans executed
+**Plans:** 3/5 plans executed
 
 Plans:
 - [x] 999.1-01-PLAN.md — Multi-select batch editing in PropertiesPanel
 - [x] 999.1-02-PLAN.md — Categorized styled text presets in TextPanel
 - [ ] 999.1-03-PLAN.md — Apple-style Twemoji emoji rendering
-- [ ] 999.1-04-PLAN.md — New shapes, gradients, and shape categories
+- [x] 999.1-04-PLAN.md — New shapes, gradients, and shape categories
 - [ ] 999.1-05-PLAN.md — MagicBrush expanded themes, styles, and categories
