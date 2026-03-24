@@ -94,42 +94,45 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CANVAS-01 | — | Pending |
-| CANVAS-02 | — | Pending |
-| CANVAS-03 | — | Pending |
-| CANVAS-04 | — | Pending |
-| CANVAS-05 | — | Pending |
-| CANVAS-06 | — | Pending |
-| CANVAS-07 | — | Pending |
-| CANVAS-08 | — | Pending |
-| TEXT-01 | — | Pending |
-| TEXT-02 | — | Pending |
-| TEXT-03 | — | Pending |
-| TEXT-04 | — | Pending |
-| TEXT-05 | — | Pending |
-| IMG-01 | — | Pending |
-| IMG-02 | — | Pending |
-| IMG-03 | — | Pending |
-| IMG-04 | — | Pending |
-| IMG-05 | — | Pending |
-| UX-01 | — | Pending |
-| UX-02 | — | Pending |
-| UX-03 | — | Pending |
-| UX-04 | — | Pending |
-| EXP-01 | — | Pending |
-| EXP-02 | — | Pending |
-| EXP-03 | — | Pending |
-| EXP-04 | — | Pending |
-| EXP-05 | — | Pending |
-| SLIDE-01 | — | Pending |
-| SLIDE-02 | — | Pending |
-| SLIDE-03 | — | Pending |
+| CANVAS-01 | Phase 2 | Pending |
+| CANVAS-02 | Phase 2 | Pending |
+| CANVAS-03 | Phase 2 | Pending |
+| CANVAS-04 | Phase 2 | Pending |
+| CANVAS-05 | Phase 2 | Pending |
+| CANVAS-06 | Phase 2 | Pending |
+| CANVAS-07 | Phase 2 | Pending |
+| CANVAS-08 | Phase 2 | Pending |
+| TEXT-01 | Phase 3 | Pending |
+| TEXT-02 | Phase 3 | Pending |
+| TEXT-03 | Phase 3 | Pending |
+| TEXT-04 | Phase 3 | Pending |
+| TEXT-05 | Phase 3 | Pending |
+| IMG-01 | Phase 4 | Pending |
+| IMG-02 | Phase 4 | Pending |
+| IMG-03 | Phase 4 | Pending |
+| IMG-04 | Phase 4 | Pending |
+| IMG-05 | Phase 5 | Pending |
+| UX-01 | Phase 6 | Pending |
+| UX-02 | Phase 6 | Pending |
+| UX-03 | Phase 6 | Pending |
+| UX-04 | Phase 6 | Pending |
+| EXP-01 | Phase 7 | Pending |
+| EXP-02 | Phase 7 | Pending |
+| EXP-03 | Phase 7 | Pending |
+| EXP-04 | Phase 7 | Pending |
+| EXP-05 | Phase 7 | Pending |
+| SLIDE-01 | Phase 8 | Pending |
+| SLIDE-02 | Phase 8 | Pending |
+| SLIDE-03 | Phase 8 | Pending |
 
 **Coverage:**
 - v2.0 requirements: 30 total
-- Mapped to phases: 0
-- Unmapped: 30 ⚠️
+- Mapped to phases: 30
+- Unmapped: 0 (100% coverage)
+
+**Notes:**
+- Phase 1 (Types & Store Foundation) is a scaffolding phase — it enables TEXT-01/02/05, IMG-01/02/03/05, UX-01/03 by extending types and store actions, but those requirements are formally owned by the phases that deliver the visible UI behavior.
 
 ---
 *Requirements defined: 2026-03-24*
-*Last updated: 2026-03-24 after initial definition*
+*Last updated: 2026-03-24 after roadmap creation — all 30 requirements mapped*
