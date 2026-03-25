@@ -41,7 +41,7 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     format, background, elements, selectedId, selectedIds,
     zoom, setZoom, setPanOffset, panOffset,
     selectElement, selectElements, toggleSelectElement, updateElement,
-    showGrid, gridSize, addCustomGuide,
+    showGrid, gridSize, customGuides, addCustomGuide,
   } = useEditorStore()
 
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 })
@@ -66,6 +66,9 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     elements,
     canvasWidth: CANVAS_BASE_SIZE,
     canvasHeight: canvasH,
+    gridEnabled: showGrid,
+    gridSize,
+    customGuides,
   })
 
   // Track viewport size for rulers

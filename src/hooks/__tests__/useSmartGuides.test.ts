@@ -125,7 +125,7 @@ describe('useSmartGuides - custom guide snap', () => {
   it('snaps element left edge to vertical custom guide', () => {
     const elements: CanvasElement[] = []
     const customGuides: CustomGuide[] = [
-      { id: 'g1', orientation: 'vertical', position: 200 },
+      { id: 'g1', orientation: 'vertical', position: 100 },
     ]
     const { result } = renderHook(() =>
       useSmartGuides({
@@ -136,12 +136,13 @@ describe('useSmartGuides - custom guide snap', () => {
         snapThreshold: 5,
       })
     )
-    // element at x=197, w=100 => left edge=197, diff to guide 200 = 3 < 5 => snap
-    const snap = result.current.computeSnap('drag-el', 197, 0, 100, 100)
-    expect(snap.x).toBe(200)
+    // element at x=97, w=50 => left edge=97, diff to guide 100 = 3 < 5 => snap
+    // canvas center X = 250, element center = 97+25=122, diff to 250 = 128 >> threshold => no canvas center snap
+    const snap = result.current.computeSnap('drag-el', 97, 0, 50, 50)
+    expect(snap.x).toBe(100)
     const guideLine = snap.guides.find(g => g.type === 'custom-guide')
     expect(guideLine).toBeDefined()
-    expect(guideLine?.position).toBe(200)
+    expect(guideLine?.position).toBe(100)
   })
 
   it('snaps element center to vertical custom guide', () => {
