@@ -22,8 +22,8 @@ Requirements for milestone v2.0 — Editor Profissional. Each maps to roadmap ph
 
 - [x] **TEXT-01**: Usuário pode aplicar bold/italic/underline por seleção de trecho no editor inline (Ctrl+B/I/U)
 - [x] **TEXT-02**: Modelo de dados de texto suporta runs com estilos independentes por trecho (RichSpan[])
-- [ ] **TEXT-03**: Usuário pode buscar e selecionar fontes do Google Fonts com preview em tempo real
-- [ ] **TEXT-04**: Fontes do Google Fonts são carregadas on-demand via FontFace API
+- [x] **TEXT-03**: Usuário pode buscar e selecionar fontes do Google Fonts com preview em tempo real
+- [x] **TEXT-04**: Fontes do Google Fonts são carregadas on-demand via FontFace API
 - [x] **TEXT-05**: Usuário pode aplicar texto curvo (arco, círculo) via text-on-path
 
 ### Imagens & Filtros
@@ -104,8 +104,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CANVAS-08 | Phase 2 | Complete |
 | TEXT-01 | Phase 3 | Complete |
 | TEXT-02 | Phase 3 | Complete |
-| TEXT-03 | Phase 3 | Pending |
-| TEXT-04 | Phase 3 | Pending |
+| TEXT-03 | Phase 3 | Complete |
+| TEXT-04 | Phase 3 | Complete |
 | TEXT-05 | Phase 3 | Complete |
 | IMG-01 | Phase 4 | Complete |
 | IMG-02 | Phase 4 | Complete |

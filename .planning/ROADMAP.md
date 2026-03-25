@@ -62,10 +62,10 @@ Plans:
   3. User can open a fonts panel, type a search query, see matching Google Fonts rendered in their own typeface, and click one to apply it to the selected text element
   4. The selected Google Font loads visually within 2 seconds on a standard connection and is present in exported images
   5. User can apply a curved/arc path to a text element and see the text flow along that curve on the canvas
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 Plans:
 - [ ] 03-01-PLAN.md — Rich text store actions, ElementContent span rendering, InlineTextEditor upgrade, FloatingRichToolbar
-- [ ] 03-02-PLAN.md — Google Fonts data, FontsPanel with search/categories/recent, FontFace loader, sidebar integration
+- [x] 03-02-PLAN.md — Google Fonts data, FontsPanel with search/categories/recent, FontFace loader, sidebar integration
 - [ ] 03-03-PLAN.md — SVG text-on-path rendering, Texto Curvo controls in PropertiesPanel
 **UI hint**: yes
 
@@ -137,7 +137,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 |-------|----------------|--------|-----------|
 | 1. Types & Store Foundation | 2/2 | Complete   | 2026-03-25 |
 | 2. Canvas Infrastructure | 3/3 | Complete   | 2026-03-25 |
-| 3. Rich Text & Google Fonts | 0/3 | Planned | - |
+| 3. Rich Text & Google Fonts | 1/3 | In Progress|  |
 | 4. Image Power Tools | 0/TBD | Not started | - |
 | 5. Background Removal | 0/TBD | Not started | - |
 | 6. UX Productivity | 0/TBD | Not started | - |
