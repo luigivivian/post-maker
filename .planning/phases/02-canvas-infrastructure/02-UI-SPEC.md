@@ -48,6 +48,7 @@ Exceptions:
 - Zoom toolbar touch target minimum: 28×28px (sm IconButton, existing pattern from `IconButton.tsx`)
 - Ruler strip thickness: 20px wide (fixed, not on spacing scale — functional constraint)
 - Canvas edge glow spread: 12px (visual effect, not layout spacing)
+- DistanceLabel vertical padding: 2px — constrained micro-label; 4px would double component height beyond the measurement line aesthetic
 
 **Source:** Existing `IconButton` sizes (28/32/40px), globals.css, CONTEXT.md D-01.
 
@@ -234,11 +235,11 @@ No third-party component registries are used in this phase. All new components a
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: FLAG (no explicit focal point — infrastructure overlay phase)
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: FLAG (1px increment scale — justified by dense tool UI)
+- [x] Dimension 5 Spacing: PASS (2px DistanceLabel exception justified)
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved (2 non-blocking FLAGs accepted)
