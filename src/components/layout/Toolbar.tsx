@@ -18,7 +18,7 @@ interface ToolbarProps {
 }
 
 export function Toolbar({ onOpenWizard, onOpenBatchExport }: ToolbarProps) {
-  const { format, setFormat, background, elements, history, historyIndex, undo, redo, zoom, setZoom, loadTemplate, setBackground, clearCanvas, showGrid, setShowGrid } = useEditorStore()
+  const { format, setFormat, background, elements, history, historyIndex, undo, redo, zoom, setZoom, loadTemplate, setBackground, clearCanvas, showGrid, setShowGrid, gridSize, setGridSize } = useEditorStore()
   const { exportCanvas, exporting } = useExport()
   const [showHistory, setShowHistory] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
@@ -121,6 +121,28 @@ export function Toolbar({ onOpenWizard, onOpenBatchExport }: ToolbarProps) {
           onClick={() => setShowGrid(!showGrid)}
           active={showGrid}
         />
+        {/* Grid size dropdown (per D-11) */}
+        <select
+          value={gridSize}
+          onChange={(e) => setGridSize(Number(e.target.value))}
+          title="Tamanho da grade"
+          style={{
+            background: 'var(--bg-elevated)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-primary)',
+            fontSize: 11,
+            borderRadius: 'var(--radius-sm)',
+            padding: '2px 4px',
+            cursor: showGrid ? 'pointer' : 'default',
+            opacity: showGrid ? 1 : 0.4,
+            pointerEvents: showGrid ? 'auto' : 'none',
+          }}
+        >
+          <option value={8}>8px</option>
+          <option value={16}>16px</option>
+          <option value={32}>32px</option>
+          <option value={64}>64px</option>
+        </select>
 
         <div style={{ width: 1, height: 20, background: 'var(--border-primary)', margin: '0 4px' }} />
 

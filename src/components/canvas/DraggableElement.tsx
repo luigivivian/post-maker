@@ -18,6 +18,9 @@ interface DraggableElementProps {
   onContextMenu: (e: React.MouseEvent, id: string) => void
   onSnap?: (id: string, x: number, y: number, w: number, h: number) => SnapResult | null
   onSnapEnd?: () => void
+  onBoundsHit?: () => void
+  canvasWidth?: number
+  canvasHeight?: number
 }
 
 const HANDLE_POSITIONS: Record<string, React.CSSProperties> = {
@@ -43,6 +46,9 @@ export const DraggableElement = memo(function DraggableElement({
   onContextMenu,
   onSnap,
   onSnapEnd,
+  onBoundsHit,
+  canvasWidth,
+  canvasHeight,
 }: DraggableElementProps) {
   const elRef = useRef<HTMLDivElement>(null)
   const groupMove = useEditorStore((s) => s.groupMove)
@@ -60,6 +66,7 @@ export const DraggableElement = memo(function DraggableElement({
     isMultiSelected,
     onSnap,
     onSnapEnd,
+    onBoundsHit,
     elementId: el.id,
     x: el.x,
     y: el.y,
@@ -67,6 +74,8 @@ export const DraggableElement = memo(function DraggableElement({
     height: el.height,
     rotation: el.rotation,
     locked: el.locked,
+    canvasWidth,
+    canvasHeight,
   })
 
   const handleDoubleClick = useCallback(() => {

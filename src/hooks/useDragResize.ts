@@ -1,5 +1,6 @@
 import { useRef, useCallback, useState } from 'react'
 import type { SnapResult } from '@/hooks/useSmartGuides'
+import { clampToBounds } from '@/utils/canvasMath'
 
 interface UseDragResizeOptions {
   zoom: number
@@ -9,6 +10,7 @@ interface UseDragResizeOptions {
   isMultiSelected?: boolean
   onSnap?: (id: string, x: number, y: number, w: number, h: number) => SnapResult | null
   onSnapEnd?: () => void
+  onBoundsHit?: () => void
   elementId: string
   x: number
   y: number
@@ -16,6 +18,8 @@ interface UseDragResizeOptions {
   height: number
   rotation: number
   locked: boolean
+  canvasWidth?: number
+  canvasHeight?: number
 }
 
 export function useDragResize({
@@ -26,9 +30,12 @@ export function useDragResize({
   isMultiSelected,
   onSnap,
   onSnapEnd,
+  onBoundsHit,
   elementId,
   x, y, width, height,
   locked,
+  canvasWidth,
+  canvasHeight,
 }: UseDragResizeOptions) {
   const [resizing, setResizing] = useState(false)
   const [resizeDims, setResizeDims] = useState({ w: 0, h: 0 })
@@ -89,6 +96,16 @@ export function useDragResize({
           }
         }
 
+        // Apply bounds clamping
+        if (canvasWidth !== undefined && canvasHeight !== undefined) {
+          const clamped = clampToBounds(newX, newY, width, height, canvasWidth, canvasHeight)
+          newX = clamped.x
+          newY = clamped.y
+          if (clamped.hitBounds) {
+            onBoundsHit?.()
+          }
+        }
+
         onUpdate({ x: newX, y: newY })
       }
     }
@@ -102,7 +119,7 @@ export function useDragResize({
 
     window.addEventListener('mousemove', onMove)
     window.addEventListener('mouseup', onUp)
-  }, [x, y, width, height, locked, isMultiSelected, onSelect, onUpdate, onGroupMove, onSnap, onSnapEnd, elementId, zoom])
+  }, [x, y, width, height, locked, isMultiSelected, onSelect, onUpdate, onGroupMove, onSnap, onSnapEnd, onBoundsHit, elementId, zoom, canvasWidth, canvasHeight])
 
   const handleResizeDown = useCallback((e: React.MouseEvent, corner: string) => {
     if (locked) return

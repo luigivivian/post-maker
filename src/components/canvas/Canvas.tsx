@@ -12,6 +12,7 @@ import { SlideBar } from './SlideBar'
 import { ZoomToolbar } from './ZoomToolbar'
 import { Ruler, RulerCorner } from './Ruler'
 import { CustomGuides } from './CustomGuides'
+import { DistanceLabel } from './DistanceLabel'
 import { useSmartGuides } from '@/hooks/useSmartGuides'
 import type { GradientPreset, PatternPreset, CanvasElement } from '@/types/editor'
 import type { GuideLine } from '@/hooks/useSmartGuides'
@@ -41,7 +42,7 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     format, background, elements, selectedId, selectedIds,
     zoom, setZoom, setPanOffset, panOffset,
     selectElement, selectElements, toggleSelectElement, updateElement,
-    showGrid, gridSize, addCustomGuide,
+    showGrid, gridSize, customGuides, addCustomGuide,
   } = useEditorStore()
 
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 })
@@ -66,6 +67,9 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     elements,
     canvasWidth: CANVAS_BASE_SIZE,
     canvasHeight: canvasH,
+    gridEnabled: showGrid,
+    gridSize,
+    customGuides,
   })
 
   // Track viewport size for rulers
@@ -368,9 +372,10 @@ export function Canvas({ onSetPanel }: CanvasProps) {
 
   const marqueeStyle = getMarqueeStyle()
 
-  // suppress unused variable warning
-  void boundsGlow
-  void setBoundsGlow
+  const handleBoundsHit = useCallback(() => {
+    setBoundsGlow(true)
+    setTimeout(() => setBoundsGlow(false), 500)
+  }, [])
 
   return (
     <div
@@ -467,6 +472,7 @@ export function Canvas({ onSetPanel }: CanvasProps) {
               cursor: isPanMode ? (isPanning ? 'grabbing' : 'grab') : 'default',
               userSelect: 'none',
               transition: 'height 0.3s cubic-bezier(0.4,0,0.2,1)',
+              boxShadow: boundsGlow ? 'inset 0 0 12px 4px rgba(255, 69, 58, 0.6)' : undefined,
             }}
           >
             {getPatternOverlay()}
@@ -489,11 +495,26 @@ export function Canvas({ onSetPanel }: CanvasProps) {
                 onContextMenu={handleElementContextMenu}
                 onSnap={handleSnap}
                 onSnapEnd={handleSnapEnd}
+                onBoundsHit={handleBoundsHit}
+                canvasWidth={CANVAS_BASE_SIZE}
+                canvasHeight={canvasH}
               />
             ))}
 
             {/* Smart guides */}
             <SmartGuides guides={activeGuides} canvasWidth={CANVAS_BASE_SIZE} canvasHeight={canvasH} />
+
+            {/* Distance labels */}
+            {activeGuides.filter(g => g.distance != null).map((g, i) => (
+              <DistanceLabel
+                key={`dist-${i}`}
+                orientation={g.orientation}
+                position={g.position}
+                distance={g.distance!}
+                labelStart={g.labelStart!}
+                labelEnd={g.labelEnd!}
+              />
+            ))}
 
             {marqueeStyle && (
               <div
