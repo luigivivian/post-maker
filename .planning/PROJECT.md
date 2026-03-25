@@ -45,9 +45,9 @@ Qualquer pessoa consegue criar posts visualmente atraentes para Instagram em min
 
 ### Active
 
-- [ ] Canvas: zoom controls visuais + zoom-to-mouse + pan/scroll
-- [ ] Canvas: rulers/réguas em pixels + guias custom arrastáveis
-- [ ] Canvas: snap-to-grid real + bounds checking + labels de distância
+- [x] Canvas: zoom controls visuais + zoom-to-mouse + pan/scroll (Validated in Phase 2: Canvas Infrastructure)
+- [x] Canvas: rulers/réguas em pixels + guias custom arrastáveis (Validated in Phase 2: Canvas Infrastructure)
+- [x] Canvas: snap-to-grid real + bounds checking + labels de distância (Validated in Phase 2: Canvas Infrastructure)
 - [ ] Texto: editor inline rico (Ctrl+B/I/U, styling por trecho)
 - [ ] Texto: Google Fonts integrado com busca e categorização
 - [ ] Texto: texto curvo (text-on-path, arco, círculo)
@@ -120,4 +120,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-25 after Phase 1 (Types & Store Foundation) completion*
+*Last updated: 2026-03-25 after Phase 2 (Canvas Infrastructure) completion*
