@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-25T00:31:20.148Z"
+status: Ready to execute
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-25T01:26:54.594Z"
 progress:
   total_phases: 8
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 5
+  completed_plans: 3
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Qualquer pessoa consegue criar posts visualmente atraentes para Instagram em minutos
-**Current focus:** Phase 01 — types-store-foundation
+**Current focus:** Phase 02 — canvas-infrastructure
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (canvas-infrastructure) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -48,6 +48,7 @@ Plan: Not started
 *Updated after each plan completion*
 | Phase 01 P01 | 2 | 2 tasks | 3 files |
 | Phase 01 P02 | 64 | 2 tasks | 2 files |
+| Phase 02 P01 | 25 | 3 tasks | 11 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,9 @@ Recent decisions affecting current work:
 - [Phase 01]: RichSpan uses run-based offset+length model (not execCommand) for cross-browser history serialization
 - [Phase 01]: Ctrl+K stub placed BEFORE isInput guard so command palette opens from input fields
 - [Phase 01]: D-04: keyboard stubs are pure preventDefault() + return with zero side effects
+- [Phase 02]: Canvas uses translate+scale with transformOrigin:0 0 to enable zoom-to-mouse and pan math
+- [Phase 02]: canvasRef removed from useDragResize, replaced by zoom param for simpler delta math
+- [Phase 02]: Ctrl+1 placed in Canvas.tsx useEffect (viewport access) not useKeyboardShortcuts
 
 ### Pending Todos
 
@@ -81,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T00:31:20.145Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-canvas-infrastructure/02-CONTEXT.md
+Last session: 2026-03-25T01:26:54.591Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: None
