@@ -11,7 +11,7 @@ Milestone v2.0 elevates Post Maker to professional-grade by adding canvas precis
 ## Phases
 
 - [x] **Phase 1: Types & Store Foundation** - Extend types and store actions to unblock all subsequent phases (completed 2026-03-25)
-- [ ] **Phase 2: Canvas Infrastructure** - Zoom, pan, rulers, snap-to-grid, bounds checking
+- [x] **Phase 2: Canvas Infrastructure** - Zoom, pan, rulers, snap-to-grid, bounds checking (completed 2026-03-25)
 - [ ] **Phase 3: Rich Text & Google Fonts** - Per-selection inline styling and expanded font library
 - [ ] **Phase 4: Image Power Tools** - Crop, mask, blend modes, filter presets
 - [ ] **Phase 5: Background Removal** - Client-side WASM background removal with progress feedback
@@ -45,11 +45,11 @@ Plans:
   3. User can pan the canvas by holding Space and dragging, or using middle mouse button, at any zoom level
   4. Pixel rulers appear along the top and left edges of the canvas and update their tick marks as zoom changes; user can drag guide lines from the rulers onto the canvas
   5. Elements snap to a grid when dragged and cannot be dragged completely outside the canvas boundary; distance labels appear when elements align
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [x] 02-01-PLAN.md — Foundation: types, store, coordinate math, Canvas.tsx restructure, zoom/pan, ZoomToolbar
 - [x] 02-02-PLAN.md — Rulers with zoom-aware tick marks and custom guides via drag-from-ruler
-- [ ] 02-03-PLAN.md — Grid/guide snap integration, bounds checking, distance labels
+- [x] 02-03-PLAN.md — Grid/guide snap integration, bounds checking, distance labels
 **UI hint**: yes
 
 ### Phase 3: Rich Text & Google Fonts
@@ -132,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Types & Store Foundation | 2/2 | Complete   | 2026-03-25 |
-| 2. Canvas Infrastructure | 2/3 | In Progress|  |
+| 2. Canvas Infrastructure | 3/3 | Complete   | 2026-03-25 |
 | 3. Rich Text & Google Fonts | 0/TBD | Not started | - |
 | 4. Image Power Tools | 0/TBD | Not started | - |
 | 5. Background Removal | 0/TBD | Not started | - |

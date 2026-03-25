@@ -14,9 +14,9 @@ Requirements for milestone v2.0 — Editor Profissional. Each maps to roadmap ph
 - [x] **CANVAS-03**: Usuário pode pan/scroll no canvas ao dar zoom via Space+drag ou middle mouse
 - [x] **CANVAS-04**: Usuário vê rulers/réguas em pixels nas bordas superior e esquerda do canvas
 - [x] **CANVAS-05**: Usuário pode arrastar guias custom das réguas e posicioná-las no canvas
-- [ ] **CANVAS-06**: Elementos snap-to-grid real ao arrastar (com indicação visual do snap)
-- [ ] **CANVAS-07**: Elementos não podem ser arrastados completamente para fora do canvas (bounds checking)
-- [ ] **CANVAS-08**: Usuário vê labels de distância ao alinhar/snap elementos
+- [x] **CANVAS-06**: Elementos snap-to-grid real ao arrastar (com indicação visual do snap)
+- [x] **CANVAS-07**: Elementos não podem ser arrastados completamente para fora do canvas (bounds checking)
+- [x] **CANVAS-08**: Usuário vê labels de distância ao alinhar/snap elementos
 
 ### Texto & Tipografia
 
@@ -99,9 +99,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CANVAS-03 | Phase 2 | Complete |
 | CANVAS-04 | Phase 2 | Complete |
 | CANVAS-05 | Phase 2 | Complete |
-| CANVAS-06 | Phase 2 | Pending |
-| CANVAS-07 | Phase 2 | Pending |
-| CANVAS-08 | Phase 2 | Pending |
+| CANVAS-06 | Phase 2 | Complete |
+| CANVAS-07 | Phase 2 | Complete |
+| CANVAS-08 | Phase 2 | Complete |
 | TEXT-01 | Phase 3 | Complete |
 | TEXT-02 | Phase 3 | Complete |
 | TEXT-03 | Phase 3 | Pending |
