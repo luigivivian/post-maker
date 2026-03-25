@@ -1,6 +1,6 @@
 import { useRef, memo, useCallback } from 'react'
 import { Lock } from 'lucide-react'
-import type { CanvasElement } from '@/types/editor'
+import type { CanvasElement, RichSpan } from '@/types/editor'
 import { ElementContent } from './ElementContent'
 import { InlineTextEditor } from './InlineTextEditor'
 import { ResizeTooltip } from './ResizeTooltip'
@@ -55,6 +55,7 @@ export const DraggableElement = memo(function DraggableElement({
   const editingId = useEditorStore((s) => s.editingId)
   const setEditingId = useEditorStore((s) => s.setEditingId)
   const updateElement = useEditorStore((s) => s.updateElement)
+  const updateRichSpans = useEditorStore((s) => s.updateRichSpans)
 
   const isEditing = editingId === el.id
 
@@ -84,10 +85,11 @@ export const DraggableElement = memo(function DraggableElement({
     }
   }, [el.id, el.type, el.locked, setEditingId])
 
-  const handleSaveText = useCallback((newText: string) => {
+  const handleSaveText = useCallback((newText: string, richSpans?: RichSpan[]) => {
     updateElement(el.id, { text: newText })
+    if (richSpans) updateRichSpans(el.id, richSpans)
     setEditingId(null)
-  }, [el.id, updateElement, setEditingId])
+  }, [el.id, updateElement, updateRichSpans, setEditingId])
 
   const handleCancelEdit = useCallback(() => {
     setEditingId(null)
