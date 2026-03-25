@@ -2,16 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-24T22:07:10.712Z"
-last_activity: 2026-03-24 — Roadmap created for milestone v2.0
+status: Ready to execute
+stopped_at: Completed 01-01-PLAN.md
+last_updated: "2026-03-25T00:18:24.340Z"
 progress:
   total_phases: 8
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  total_plans: 2
+  completed_plans: 1
 ---
 
 # Project State
@@ -21,16 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Qualquer pessoa consegue criar posts visualmente atraentes para Instagram em minutos
-**Current focus:** Milestone v2.0 — Phase 1: Types & Store Foundation
+**Current focus:** Phase 01 — types-store-foundation
 
 ## Current Position
 
-Phase: 1 of 8 (Types & Store Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-24 — Roadmap created for milestone v2.0
-
-Progress: [░░░░░░░░░░] 0%
+Phase: 01 (types-store-foundation) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -52,6 +46,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01 P01 | 2 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -67,6 +62,9 @@ Recent decisions affecting current work:
 - Research: RichSpan[] run-based data model is mandatory for Phase 3 — execCommand path rejected (cross-browser markup, history serialization)
 - Research: Image registry pattern (ID → dataURL, never cloned) required before Phase 8 thumbnails to prevent history memory explosion
 - Research: COEP credentialless vs require-corp + Google Fonts CDN conflict must be validated in Phase 5
+- [Phase 01]: All new type fields use optional (?) for JSON.parse/stringify backwards compatibility in history
+- [Phase 01]: panOffset excluded from HistoryEntry — viewport state should not be undone
+- [Phase 01]: RichSpan uses run-based offset+length model (not execCommand) for cross-browser history serialization
 
 ### Pending Todos
 
@@ -80,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-24T22:07:10.710Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-types-store-foundation/01-CONTEXT.md
+Last session: 2026-03-25T00:18:24.338Z
+Stopped at: Completed 01-01-PLAN.md
+Resume file: None

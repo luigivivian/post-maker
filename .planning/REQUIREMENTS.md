@@ -20,25 +20,25 @@ Requirements for milestone v2.0 — Editor Profissional. Each maps to roadmap ph
 
 ### Texto & Tipografia
 
-- [ ] **TEXT-01**: Usuário pode aplicar bold/italic/underline por seleção de trecho no editor inline (Ctrl+B/I/U)
-- [ ] **TEXT-02**: Modelo de dados de texto suporta runs com estilos independentes por trecho (RichSpan[])
+- [x] **TEXT-01**: Usuário pode aplicar bold/italic/underline por seleção de trecho no editor inline (Ctrl+B/I/U)
+- [x] **TEXT-02**: Modelo de dados de texto suporta runs com estilos independentes por trecho (RichSpan[])
 - [ ] **TEXT-03**: Usuário pode buscar e selecionar fontes do Google Fonts com preview em tempo real
 - [ ] **TEXT-04**: Fontes do Google Fonts são carregadas on-demand via FontFace API
-- [ ] **TEXT-05**: Usuário pode aplicar texto curvo (arco, círculo) via text-on-path
+- [x] **TEXT-05**: Usuário pode aplicar texto curvo (arco, círculo) via text-on-path
 
 ### Imagens & Filtros
 
-- [ ] **IMG-01**: Usuário pode recortar imagens com handles arrastáveis e lock de aspect ratio
-- [ ] **IMG-02**: Usuário pode mascarar imagens em formas (círculo, estrela, coração etc.)
-- [ ] **IMG-03**: Usuário pode aplicar blend modes em elementos (multiply, overlay, screen etc.)
+- [x] **IMG-01**: Usuário pode recortar imagens com handles arrastáveis e lock de aspect ratio
+- [x] **IMG-02**: Usuário pode mascarar imagens em formas (círculo, estrela, coração etc.)
+- [x] **IMG-03**: Usuário pode aplicar blend modes em elementos (multiply, overlay, screen etc.)
 - [ ] **IMG-04**: Usuário pode aplicar presets de filtros estilo Instagram com nomes e preview
-- [ ] **IMG-05**: Usuário pode remover fundo de imagens client-side com feedback de progresso
+- [x] **IMG-05**: Usuário pode remover fundo de imagens client-side com feedback de progresso
 
 ### UX & Produtividade
 
-- [ ] **UX-01**: Usuário pode abrir command palette via Ctrl+K para buscar e executar qualquer ação
+- [x] **UX-01**: Usuário pode abrir command palette via Ctrl+K para buscar e executar qualquer ação
 - [ ] **UX-02**: Usuário pode usar eyedropper para capturar cor de qualquer lugar do canvas
-- [ ] **UX-03**: Usuário pode copiar estilo de um elemento e colar em outro (Ctrl+Alt+C / Ctrl+Alt+V)
+- [x] **UX-03**: Usuário pode copiar estilo de um elemento e colar em outro (Ctrl+Alt+C / Ctrl+Alt+V)
 - [ ] **UX-04**: Context menu oferece flip horizontal/vertical, rotate 90°, lock/unlock, send to front/back
 
 ### Export
@@ -102,19 +102,19 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CANVAS-06 | Phase 2 | Pending |
 | CANVAS-07 | Phase 2 | Pending |
 | CANVAS-08 | Phase 2 | Pending |
-| TEXT-01 | Phase 3 | Pending |
-| TEXT-02 | Phase 3 | Pending |
+| TEXT-01 | Phase 3 | Complete |
+| TEXT-02 | Phase 3 | Complete |
 | TEXT-03 | Phase 3 | Pending |
 | TEXT-04 | Phase 3 | Pending |
-| TEXT-05 | Phase 3 | Pending |
-| IMG-01 | Phase 4 | Pending |
-| IMG-02 | Phase 4 | Pending |
-| IMG-03 | Phase 4 | Pending |
+| TEXT-05 | Phase 3 | Complete |
+| IMG-01 | Phase 4 | Complete |
+| IMG-02 | Phase 4 | Complete |
+| IMG-03 | Phase 4 | Complete |
 | IMG-04 | Phase 4 | Pending |
-| IMG-05 | Phase 5 | Pending |
-| UX-01 | Phase 6 | Pending |
+| IMG-05 | Phase 5 | Complete |
+| UX-01 | Phase 6 | Complete |
 | UX-02 | Phase 6 | Pending |
-| UX-03 | Phase 6 | Pending |
+| UX-03 | Phase 6 | Complete |
 | UX-04 | Phase 6 | Pending |
 | EXP-01 | Phase 7 | Pending |
 | EXP-02 | Phase 7 | Pending |
