@@ -59,13 +59,13 @@ Exceptions:
 |------|------|--------|-------------|
 | Body | 13px | 400 (regular) | 1.5 |
 | Label | 11px | 500 (medium) | 1.2 |
-| Heading | 12px | 600 (semibold) | 1.2 |
+| Heading | 12px | 500 (medium) | 1.2 |
 | Display | 10px | 500 (medium) | 1.0 |
 
 Notes:
 - Body (13px): used for tooltip text, dropdown option text, guide position readouts
 - Label (11px / weight 500): used for ruler tick labels (px values), zoom percentage indicator, distance label measurements ("24px")
-- Heading (12px / weight 600): used for toolbar section labels, grid dropdown header
+- Heading (12px / weight 500): used for toolbar section labels, grid dropdown header — visual distinction from Label achieved through size (12px vs 11px), not weight
 - Display (10px / weight 500): used for micro-labels inside ruler strips where space is constrained
 
 Font is always `var(--font-sans)` (Inter). No font changes introduced in this phase.
@@ -109,7 +109,7 @@ New components introduced in this phase. All use inline styles with CSS variable
 - Padding: 4px (xs)
 - Buttons: `<IconButton size="sm">` (28×28px) using existing component
 - Buttons: Minus, reset percentage display, Plus — left to right
-- Percentage display: 11px / weight 600 / `var(--text-primary)`, min-width 40px, text-align center
+- Percentage display: 11px / weight 500 / `var(--text-primary)`, min-width 40px, text-align center
 - Fit-to-screen button: `<IconButton size="sm">` with Expand icon
 - Gap between buttons: 2px
 - Position: `position: fixed`, bottom 16px, right 16px from canvas container edge
@@ -136,7 +136,7 @@ New components introduced in this phase. All use inline styles with CSS variable
 ### DistanceLabel
 
 - Background: `rgba(255, 69, 58, 0.85)` (danger-red, matches Figma measurement convention)
-- Text: 10px / weight 600 / #ffffff
+- Text: 10px / weight 500 / #ffffff
 - Padding: 2px 4px (xs horizontal, half-xs vertical)
 - Border-radius: `var(--radius-sm)` = 6px
 - Measurement line: 1px solid `var(--danger)`, extending between element edges
