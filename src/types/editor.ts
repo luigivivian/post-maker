@@ -6,6 +6,32 @@ export type ShapeType = 'rect' | 'circle' | 'triangle' | 'star' | 'heart' | 'dia
 
 export type TextEffect = 'none' | 'neon' | 'outline' | '3d' | 'gradient' | 'shadow-depth' | 'glow'
 
+export interface RichSpan {
+  offset: number
+  length: number
+  bold?: boolean
+  italic?: boolean
+  underline?: boolean
+  color?: string
+  fontSize?: number
+  fontFamily?: string
+}
+
+export interface TextPathConfig {
+  enabled: boolean
+  shape: 'arc' | 'circle' | 'wave'
+  radius: number
+  startAngle: number
+  direction: 'clockwise' | 'counterclockwise'
+}
+
+export interface CropBox {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
 export type FormatKey = 'square' | 'portrait' | 'story' | 'landscape' | 'pinterest'
 
 export interface Format {
@@ -74,6 +100,8 @@ export interface TextElement extends BaseElement {
   textEffect?: TextEffect
   textGradient?: [string, string]
   textBackground?: string
+  richSpans?: RichSpan[]
+  textPath?: TextPathConfig
 }
 
 export interface ImageElement extends BaseElement {
@@ -89,6 +117,10 @@ export interface ImageElement extends BaseElement {
     hue: number
     blur: number
   }
+  blendMode?: string
+  cropBox?: CropBox
+  maskShape?: ShapeType
+  hasBgRemoved?: boolean
 }
 
 export interface ShapeElement extends BaseElement {
