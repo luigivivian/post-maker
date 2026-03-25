@@ -188,3 +188,9 @@ export interface BrandPreset {
   createdAt: string
   updatedAt: string
 }
+
+export interface CustomGuide {
+  id: string
+  orientation: 'horizontal' | 'vertical'
+  position: number  // canvas-space pixels
+}

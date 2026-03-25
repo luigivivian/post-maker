@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { nanoid } from 'nanoid'
-import type { CanvasElement, CanvasElementWithoutId, Background, FormatKey, HistoryEntry, Group, AlignDirection, DistributeAxis, Slide } from '@/types/editor'
+import type { CanvasElement, CanvasElementWithoutId, Background, FormatKey, HistoryEntry, Group, AlignDirection, DistributeAxis, Slide, CustomGuide } from '@/types/editor'
 import { GRADIENTS, MAX_HISTORY, CANVAS_BASE_SIZE, FORMATS } from '@/constants/editor'
 
 interface EditorState {
@@ -31,6 +31,8 @@ interface EditorState {
   cropModeId: string | null
   // Canvas pan (CANVAS-02/03) — UI state, NOT included in HistoryEntry
   panOffset: { x: number; y: number }
+  // Custom guides (CANVAS-02) — UI state, NOT included in HistoryEntry
+  customGuides: CustomGuide[]
 }
 
 interface EditorActions {
@@ -86,6 +88,8 @@ interface EditorActions {
   setCommandPaletteOpen: (open: boolean) => void
   setCropModeId: (id: string | null) => void
   setPanOffset: (offset: { x: number; y: number }) => void
+  addCustomGuide: (guide: Omit<CustomGuide, 'id'>) => void
+  removeCustomGuide: (id: string) => void
 }
 
 const initialState: EditorState = {
@@ -108,6 +112,7 @@ const initialState: EditorState = {
   commandPaletteOpen: false,
   cropModeId: null,
   panOffset: { x: 0, y: 0 },
+  customGuides: [],
 }
 
 // Fill in default values for new fields to maintain backward compat with old templates
@@ -369,7 +374,7 @@ export const useEditorStore = create<EditorState & EditorActions>((set, get) => 
       })
     },
 
-    setZoom: (zoom) => set({ zoom: Math.round(Math.min(2, Math.max(0.5, zoom)) * 10) / 10 }),
+    setZoom: (zoom) => set({ zoom: Math.round(Math.min(5, Math.max(0.1, zoom)) * 10) / 10 }),
 
     getCanvasHeight: () => {
       const { format } = get()
@@ -736,5 +741,11 @@ export const useEditorStore = create<EditorState & EditorActions>((set, get) => 
     setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
     setCropModeId: (id) => set({ cropModeId: id }),
     setPanOffset: (offset) => set({ panOffset: offset }),
+    addCustomGuide: (guide) => set(s => ({
+      customGuides: [...s.customGuides, { ...guide, id: nanoid() }]
+    })),
+    removeCustomGuide: (id) => set(s => ({
+      customGuides: s.customGuides.filter(g => g.id !== id)
+    })),
   }
 })

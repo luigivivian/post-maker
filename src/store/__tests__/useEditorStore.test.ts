@@ -26,6 +26,7 @@ const resetStore = () => {
     commandPaletteOpen: false,
     cropModeId: null,
     panOffset: { x: 0, y: 0 },
+    customGuides: [],
   })
 }
 
@@ -332,14 +333,24 @@ describe('useEditorStore', () => {
   })
 
   describe('setZoom clamping', () => {
-    it('clamps zoom to min 0.5', () => {
-      getState().setZoom(0.1)
-      expect(getState().zoom).toBe(0.5)
+    it('clamps zoom to min 0.1', () => {
+      getState().setZoom(0.05)
+      expect(getState().zoom).toBe(0.1)
     })
 
-    it('clamps zoom to max 2', () => {
-      getState().setZoom(5)
-      expect(getState().zoom).toBe(2)
+    it('clamps zoom to max 5', () => {
+      getState().setZoom(6)
+      expect(getState().zoom).toBe(5)
+    })
+
+    it('stores 1.5 without clamping', () => {
+      getState().setZoom(1.5)
+      expect(getState().zoom).toBe(1.5)
+    })
+
+    it('rounds to 1 decimal place', () => {
+      getState().setZoom(1.333)
+      expect(getState().zoom).toBe(1.3)
     })
   })
 
@@ -398,6 +409,46 @@ describe('useEditorStore', () => {
     it('setPanOffset updates offset', () => {
       getState().setPanOffset({ x: 50, y: -30 })
       expect(getState().panOffset).toEqual({ x: 50, y: -30 })
+    })
+  })
+
+  describe('customGuides', () => {
+    it('starts with empty customGuides', () => {
+      expect(getState().customGuides).toEqual([])
+    })
+
+    it('addCustomGuide adds a guide with nanoid id', () => {
+      getState().addCustomGuide({ orientation: 'vertical', position: 250 })
+      const guides = getState().customGuides
+      expect(guides).toHaveLength(1)
+      expect(guides[0].orientation).toBe('vertical')
+      expect(guides[0].position).toBe(250)
+      expect(guides[0].id).toBeDefined()
+      expect(typeof guides[0].id).toBe('string')
+    })
+
+    it('addCustomGuide adds horizontal guide', () => {
+      getState().addCustomGuide({ orientation: 'horizontal', position: 100 })
+      const guides = getState().customGuides
+      expect(guides[0].orientation).toBe('horizontal')
+    })
+
+    it('removeCustomGuide removes guide by id', () => {
+      getState().addCustomGuide({ orientation: 'vertical', position: 250 })
+      getState().addCustomGuide({ orientation: 'horizontal', position: 100 })
+      expect(getState().customGuides).toHaveLength(2)
+      const id = getState().customGuides[0].id
+      getState().removeCustomGuide(id)
+      expect(getState().customGuides).toHaveLength(1)
+      expect(getState().customGuides[0].id).not.toBe(id)
+    })
+
+    it('customGuides not included in history', () => {
+      getState().addCustomGuide({ orientation: 'vertical', position: 250 })
+      getState().addElement(sampleTextElement)
+      getState().undo()
+      // customGuides should still exist after undo
+      expect(getState().customGuides).toHaveLength(1)
     })
   })
 
