@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { nanoid } from 'nanoid'
-import type { CanvasElement, CanvasElementWithoutId, Background, FormatKey, HistoryEntry, Group, AlignDirection, DistributeAxis, Slide, CustomGuide } from '@/types/editor'
+import type { CanvasElement, CanvasElementWithoutId, Background, FormatKey, HistoryEntry, Group, AlignDirection, DistributeAxis, Slide, CustomGuide, RichSpan } from '@/types/editor'
 import { GRADIENTS, MAX_HISTORY, CANVAS_BASE_SIZE, FORMATS } from '@/constants/editor'
 
 interface EditorState {
@@ -90,6 +90,7 @@ interface EditorActions {
   setPanOffset: (offset: { x: number; y: number }) => void
   addCustomGuide: (guide: Omit<CustomGuide, 'id'>) => void
   removeCustomGuide: (id: string) => void
+  updateRichSpans: (id: string, spans: RichSpan[]) => void
 }
 
 const initialState: EditorState = {
@@ -747,5 +748,17 @@ export const useEditorStore = create<EditorState & EditorActions>((set, get) => 
     removeCustomGuide: (id) => set(s => ({
       customGuides: s.customGuides.filter(g => g.id !== id)
     })),
+
+    updateRichSpans: (id, spans) => {
+      const state = get()
+      const idx = state.elements.findIndex((e) => e.id === id)
+      if (idx === -1) return
+      const el = state.elements[idx]
+      if (el.type !== 'text') return
+      pushHistory('Formatou texto')
+      const newElements = [...state.elements]
+      newElements[idx] = { ...el, richSpans: spans }
+      set({ elements: newElements })
+    },
   }
 })

@@ -1,5 +1,6 @@
+import React from 'react'
 import type { CSSProperties } from 'react'
-import type { CanvasElement, TextEffect } from '@/types/editor'
+import type { CanvasElement, TextEffect, TextElement, RichSpan } from '@/types/editor'
 import { ShapeRenderer } from './ShapeRenderer'
 import { emojiToTwemojiUrl } from '@/components/panels/EmojiPicker'
 
@@ -98,6 +99,95 @@ function buildImageFilterString(filters: {
   return parts.join(' ')
 }
 
+interface SpanStyle {
+  bold?: boolean
+  italic?: boolean
+  underline?: boolean
+  color?: string
+  fontSize?: number
+  fontFamily?: string
+}
+
+function getSpanStyleAtIndex(charIndex: number, richSpans: RichSpan[]): SpanStyle {
+  const result: SpanStyle = {}
+  for (const span of richSpans) {
+    if (charIndex >= span.offset && charIndex < span.offset + span.length) {
+      if (span.bold !== undefined) result.bold = span.bold
+      if (span.italic !== undefined) result.italic = span.italic
+      if (span.underline !== undefined) result.underline = span.underline
+      if (span.color !== undefined) result.color = span.color
+      if (span.fontSize !== undefined) result.fontSize = span.fontSize
+      if (span.fontFamily !== undefined) result.fontFamily = span.fontFamily
+    }
+  }
+  return result
+}
+
+function spanStylesEqual(a: SpanStyle, b: SpanStyle): boolean {
+  return (
+    a.bold === b.bold &&
+    a.italic === b.italic &&
+    a.underline === b.underline &&
+    a.color === b.color &&
+    a.fontSize === b.fontSize &&
+    a.fontFamily === b.fontFamily
+  )
+}
+
+function renderRichText(el: TextElement): React.ReactNode {
+  // D-12: When textPath is enabled, skip rich span rendering
+  if (el.textPath?.enabled) return el.text || 'Texto aqui'
+
+  const text = el.text || 'Texto aqui'
+  const richSpans = el.richSpans
+
+  // No spans — plain text fallback
+  if (!richSpans || richSpans.length === 0) return text
+
+  // Group consecutive chars with the same computed style into segments
+  const segments: Array<{ text: string; style: SpanStyle }> = []
+  let currentStyle: SpanStyle = getSpanStyleAtIndex(0, richSpans)
+  let currentText = text[0] || ''
+
+  for (let i = 1; i < text.length; i++) {
+    const style = getSpanStyleAtIndex(i, richSpans)
+    if (spanStylesEqual(style, currentStyle)) {
+      currentText += text[i]
+    } else {
+      segments.push({ text: currentText, style: currentStyle })
+      currentStyle = style
+      currentText = text[i]
+    }
+  }
+  if (currentText) {
+    segments.push({ text: currentText, style: currentStyle })
+  }
+
+  // If all segments have empty styles, return plain text
+  const hasAnyStyle = segments.some(
+    (s) => s.style.bold !== undefined || s.style.italic !== undefined ||
+      s.style.underline !== undefined || s.style.color !== undefined ||
+      s.style.fontSize !== undefined || s.style.fontFamily !== undefined
+  )
+  if (!hasAnyStyle) return text
+
+  return segments.map((seg, i) => {
+    const inlineStyle: CSSProperties = {}
+    if (seg.style.bold !== undefined) inlineStyle.fontWeight = seg.style.bold ? 'bold' : undefined
+    if (seg.style.italic !== undefined) inlineStyle.fontStyle = seg.style.italic ? 'italic' : undefined
+    if (seg.style.underline !== undefined) inlineStyle.textDecoration = seg.style.underline ? 'underline' : undefined
+    if (seg.style.color !== undefined) inlineStyle.color = seg.style.color
+    if (seg.style.fontSize !== undefined) inlineStyle.fontSize = seg.style.fontSize
+    if (seg.style.fontFamily !== undefined) inlineStyle.fontFamily = seg.style.fontFamily
+
+    return (
+      <span key={i} style={inlineStyle}>
+        {seg.text}
+      </span>
+    )
+  })
+}
+
 export function ElementContent({ el }: ElementContentProps) {
   if (el.type === 'text') {
     const effect = el.textEffect ?? 'none'
@@ -144,7 +234,7 @@ export function ElementContent({ el }: ElementContentProps) {
           ...effectStyles,
         }}
       >
-        {el.text || 'Texto aqui'}
+        {renderRichText(el)}
       </div>
     )
   }
