@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: milestone
-status: Ready to execute
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-25T00:18:24.340Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 01-types-store-foundation plans 01 and 02
+last_updated: "2026-03-25T00:19:00.000Z"
 progress:
   total_phases: 8
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -47,6 +47,7 @@ Plan: 2 of 2
 
 *Updated after each plan completion*
 | Phase 01 P01 | 2 | 2 tasks | 3 files |
+| Phase 01 P02 | 64 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - [Phase 01]: All new type fields use optional (?) for JSON.parse/stringify backwards compatibility in history
 - [Phase 01]: panOffset excluded from HistoryEntry — viewport state should not be undone
 - [Phase 01]: RichSpan uses run-based offset+length model (not execCommand) for cross-browser history serialization
+- [Phase 01]: Ctrl+K stub placed BEFORE isInput guard so command palette opens from input fields
+- [Phase 01]: D-04: keyboard stubs are pure preventDefault() + return with zero side effects
 
 ### Pending Todos
 
@@ -78,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-25T00:18:24.338Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-25T00:19:00.000Z
+Stopped at: Completed 01-types-store-foundation plans 01 and 02
 Resume file: None
