@@ -9,6 +9,7 @@ import { SmartGuides } from './SmartGuides'
 import { GridOverlay } from './GridOverlay'
 import { AlignToolbar } from './AlignToolbar'
 import { SlideBar } from './SlideBar'
+import { ZoomToolbar } from './ZoomToolbar'
 import { useSmartGuides } from '@/hooks/useSmartGuides'
 import type { GradientPreset, PatternPreset, CanvasElement } from '@/types/editor'
 import type { GuideLine } from '@/hooks/useSmartGuides'
@@ -424,7 +425,8 @@ export function Canvas({ onSetPanel }: CanvasProps) {
           </div>
         </div>
 
-        {/* ZoomToolbar floats over everything — added as Task 3 */}
+        {/* ZoomToolbar floats over the viewport */}
+        <ZoomToolbar viewportRef={viewportRef} />
 
         {contextMenu && (
           <ContextMenu
