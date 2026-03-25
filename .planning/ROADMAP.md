@@ -45,7 +45,11 @@ Plans:
   3. User can pan the canvas by holding Space and dragging, or using middle mouse button, at any zoom level
   4. Pixel rulers appear along the top and left edges of the canvas and update their tick marks as zoom changes; user can drag guide lines from the rulers onto the canvas
   5. Elements snap to a grid when dragged and cannot be dragged completely outside the canvas boundary; distance labels appear when elements align
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 02-01-PLAN.md — Foundation: types, store, coordinate math, Canvas.tsx restructure, zoom/pan, ZoomToolbar
+- [ ] 02-02-PLAN.md — Rulers with zoom-aware tick marks and custom guides via drag-from-ruler
+- [ ] 02-03-PLAN.md — Grid/guide snap integration, bounds checking, distance labels
 **UI hint**: yes
 
 ### Phase 3: Rich Text & Google Fonts
@@ -128,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Types & Store Foundation | 2/2 | Complete   | 2026-03-25 |
-| 2. Canvas Infrastructure | 0/TBD | Not started | - |
+| 2. Canvas Infrastructure | 0/3 | Planned | - |
 | 3. Rich Text & Google Fonts | 0/TBD | Not started | - |
 | 4. Image Power Tools | 0/TBD | Not started | - |
 | 5. Background Removal | 0/TBD | Not started | - |
