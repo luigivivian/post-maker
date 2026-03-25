@@ -111,7 +111,7 @@ New components introduced in this phase. All use inline styles with CSS variable
 - Buttons: Minus, reset percentage display, Plus — left to right
 - Percentage display: 11px / weight 500 / `var(--text-primary)`, min-width 40px, text-align center
 - Fit-to-screen button: `<IconButton size="sm">` with Expand icon
-- Gap between buttons: 2px
+- Gap between buttons: 4px (xs)
 - Position: `position: fixed`, bottom 16px, right 16px from canvas container edge
 - Transition: `var(--transition-normal)` on opacity when zoom changes
 
