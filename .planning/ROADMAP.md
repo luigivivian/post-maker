@@ -10,7 +10,7 @@ Milestone v2.0 elevates Post Maker to professional-grade by adding canvas precis
 
 ## Phases
 
-- [ ] **Phase 1: Types & Store Foundation** - Extend types and store actions to unblock all subsequent phases
+- [x] **Phase 1: Types & Store Foundation** - Extend types and store actions to unblock all subsequent phases (completed 2026-03-25)
 - [ ] **Phase 2: Canvas Infrastructure** - Zoom, pan, rulers, snap-to-grid, bounds checking
 - [ ] **Phase 3: Rich Text & Google Fonts** - Per-selection inline styling and expanded font library
 - [ ] **Phase 4: Image Power Tools** - Crop, mask, blend modes, filter presets
@@ -30,10 +30,10 @@ Milestone v2.0 elevates Post Maker to professional-grade by adding canvas precis
   2. ImageElement type includes blendMode, cropBox, maskShape, and hasBgRemoved fields with correct defaults via applyDefaults()
   3. Zustand store exposes styleClipboard, commandPaletteOpen, cropModeId, and panOffset fields with initial values
   4. Keyboard shortcut stubs for Ctrl+K, Ctrl+Alt+C, Ctrl+Alt+V are wired but no-op — pressing them does not throw errors
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
-- [ ] 01-01-PLAN.md — Types, store fields, actions, applyDefaults, and tests
-- [ ] 01-02-PLAN.md — Keyboard shortcut stubs and tests
+- [x] 01-01-PLAN.md — Types, store fields, actions, applyDefaults, and tests
+- [x] 01-02-PLAN.md — Keyboard shortcut stubs and tests
 
 ### Phase 2: Canvas Infrastructure
 **Goal**: Users can navigate the canvas at any zoom level with precise snapping and element bounds control
@@ -127,7 +127,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Types & Store Foundation | 0/2 | Planning complete | - |
+| 1. Types & Store Foundation | 2/2 | Complete   | 2026-03-25 |
 | 2. Canvas Infrastructure | 0/TBD | Not started | - |
 | 3. Rich Text & Google Fonts | 0/TBD | Not started | - |
 | 4. Image Power Tools | 0/TBD | Not started | - |

@@ -2,16 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: milestone
-status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-24T22:07:10.712Z"
-last_activity: 2026-03-24 — Roadmap created for milestone v2.0
+status: Phase complete — ready for verification
+stopped_at: Completed 01-types-store-foundation plan 02 (keyboard stubs)
+last_updated: "2026-03-25T00:18:55.099Z"
 progress:
   total_phases: 8
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
 ---
 
 # Project State
@@ -21,16 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-24)
 
 **Core value:** Qualquer pessoa consegue criar posts visualmente atraentes para Instagram em minutos
-**Current focus:** Milestone v2.0 — Phase 1: Types & Store Foundation
+**Current focus:** Phase 01 — types-store-foundation
 
 ## Current Position
 
-Phase: 1 of 8 (Types & Store Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-24 — Roadmap created for milestone v2.0
-
-Progress: [░░░░░░░░░░] 0%
+Phase: 01 (types-store-foundation) — EXECUTING
+Plan: 2 of 2
 
 ## Performance Metrics
 
@@ -52,6 +46,8 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01 P01 | 2 | 2 tasks | 3 files |
+| Phase 01-types-store-foundation P02 | 64 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -67,6 +63,11 @@ Recent decisions affecting current work:
 - Research: RichSpan[] run-based data model is mandatory for Phase 3 — execCommand path rejected (cross-browser markup, history serialization)
 - Research: Image registry pattern (ID → dataURL, never cloned) required before Phase 8 thumbnails to prevent history memory explosion
 - Research: COEP credentialless vs require-corp + Google Fonts CDN conflict must be validated in Phase 5
+- [Phase 01]: All new type fields use optional (?) for JSON.parse/stringify backwards compatibility in history
+- [Phase 01]: panOffset excluded from HistoryEntry — viewport state should not be undone
+- [Phase 01]: RichSpan uses run-based offset+length model (not execCommand) for cross-browser history serialization
+- [Phase 01-types-store-foundation]: Ctrl+K stub placed BEFORE isInput guard so command palette opens from input fields
+- [Phase 01-types-store-foundation]: D-04: keyboard stubs are pure preventDefault() + return with zero side effects
 
 ### Pending Todos
 
@@ -80,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-24T22:07:10.710Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-types-store-foundation/01-CONTEXT.md
+Last session: 2026-03-25T00:18:55.096Z
+Stopped at: Completed 01-types-store-foundation plan 02 (keyboard stubs)
+Resume file: None
