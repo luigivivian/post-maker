@@ -23,6 +23,14 @@ interface EditorState {
   // Slides (carousel)
   slides: Slide[]
   activeSlideIndex: number
+  // Style clipboard (UX-03)
+  styleClipboard: Partial<CanvasElement> | null
+  // Command palette (UX-01)
+  commandPaletteOpen: boolean
+  // Crop mode (IMG-01)
+  cropModeId: string | null
+  // Canvas pan (CANVAS-02/03) — UI state, NOT included in HistoryEntry
+  panOffset: { x: number; y: number }
 }
 
 interface EditorActions {
@@ -74,6 +82,10 @@ interface EditorActions {
   setActiveSlide: (index: number) => void
   reorderSlides: (fromIndex: number, toIndex: number) => void
   getSlides: () => Slide[]
+  setStyleClipboard: (style: Partial<CanvasElement> | null) => void
+  setCommandPaletteOpen: (open: boolean) => void
+  setCropModeId: (id: string | null) => void
+  setPanOffset: (offset: { x: number; y: number }) => void
 }
 
 const initialState: EditorState = {
@@ -92,6 +104,10 @@ const initialState: EditorState = {
   gridSize: 20,
   slides: [],
   activeSlideIndex: 0,
+  styleClipboard: null,
+  commandPaletteOpen: false,
+  cropModeId: null,
+  panOffset: { x: 0, y: 0 },
 }
 
 // Fill in default values for new fields to maintain backward compat with old templates
@@ -99,6 +115,8 @@ function applyDefaults(el: Record<string, unknown>): Record<string, unknown> {
   if (el.type === 'text') {
     return {
       textEffect: 'none', textGradient: ['#667eea', '#764ba2'], textBackground: '',
+      richSpans: [],
+      textPath: undefined,
       ...el,
     }
   }
@@ -117,6 +135,10 @@ function applyDefaults(el: Record<string, unknown>): Record<string, unknown> {
   if (el.type === 'image') {
     return {
       filters: { brightness: 100, contrast: 100, saturation: 100, hue: 0, blur: 0 },
+      blendMode: 'normal',
+      cropBox: undefined,
+      maskShape: undefined,
+      hasBgRemoved: false,
       ...el,
     }
   }
@@ -709,5 +731,10 @@ export const useEditorStore = create<EditorState & EditorActions>((set, get) => 
       state._syncCurrentToSlides()
       return get().slides
     },
+
+    setStyleClipboard: (style) => set({ styleClipboard: style }),
+    setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
+    setCropModeId: (id) => set({ cropModeId: id }),
+    setPanOffset: (offset) => set({ panOffset: offset }),
   }
 })
