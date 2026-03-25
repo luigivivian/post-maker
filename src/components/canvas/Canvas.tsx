@@ -10,6 +10,7 @@ import { GridOverlay } from './GridOverlay'
 import { AlignToolbar } from './AlignToolbar'
 import { SlideBar } from './SlideBar'
 import { ZoomToolbar } from './ZoomToolbar'
+import { Ruler, RulerCorner } from './Ruler'
 import { useSmartGuides } from '@/hooks/useSmartGuides'
 import type { GradientPreset, PatternPreset, CanvasElement } from '@/types/editor'
 import type { GuideLine } from '@/hooks/useSmartGuides'
@@ -39,8 +40,10 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     format, background, elements, selectedId, selectedIds,
     zoom, setZoom, setPanOffset, panOffset,
     selectElement, selectElements, toggleSelectElement, updateElement,
-    showGrid, gridSize,
+    showGrid, gridSize, addCustomGuide,
   } = useEditorStore()
+
+  const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 })
 
   const [marquee, setMarquee] = useState<MarqueeState | null>(null)
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null)
@@ -49,6 +52,11 @@ export function Canvas({ onSetPanel }: CanvasProps) {
   const [isPanning, setIsPanning] = useState(false)
   const [boundsGlow, setBoundsGlow] = useState(false)
   const panStart = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null)
+  const [dragGuide, setDragGuide] = useState<{
+    orientation: 'horizontal' | 'vertical'
+    screenPos: number
+    active: boolean
+  } | null>(null)
 
   const fmt = FORMATS[format]
   const canvasH = CANVAS_BASE_SIZE * (fmt.h / fmt.w)
@@ -58,6 +66,18 @@ export function Canvas({ onSetPanel }: CanvasProps) {
     canvasWidth: CANVAS_BASE_SIZE,
     canvasHeight: canvasH,
   })
+
+  // Track viewport size for rulers
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+    const observer = new ResizeObserver(entries => {
+      const { width, height } = entries[0].contentRect
+      setViewportSize({ width, height })
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   const handleSnap = useCallback((id: string, x: number, y: number, w: number, h: number) => {
     const result = computeSnap(id, x, y, w, h)
@@ -115,6 +135,35 @@ export function Canvas({ onSetPanel }: CanvasProps) {
       })
       .map((el) => el.id)
   }, [elements])
+
+  const handleGuideStart = useCallback((orientation: 'horizontal' | 'vertical', e: React.MouseEvent) => {
+    e.preventDefault()
+    const startPos = orientation === 'horizontal' ? e.clientY : e.clientX
+    setDragGuide({ orientation, screenPos: startPos, active: true })
+
+    const onMove = (ev: MouseEvent) => {
+      const pos = orientation === 'horizontal' ? ev.clientY : ev.clientX
+      setDragGuide(prev => prev ? { ...prev, screenPos: pos } : null)
+    }
+
+    const onUp = (ev: MouseEvent) => {
+      const vp = viewportRef.current?.getBoundingClientRect()
+      if (vp) {
+        const canvasPos = orientation === 'horizontal'
+          ? (ev.clientY - vp.top - 20 - panOffset.y) / zoom
+          : (ev.clientX - vp.left - 20 - panOffset.x) / zoom
+        if (canvasPos >= -100 && canvasPos <= (orientation === 'horizontal' ? canvasH + 100 : CANVAS_BASE_SIZE + 100)) {
+          addCustomGuide({ orientation, position: Math.round(canvasPos) })
+        }
+      }
+      setDragGuide(null)
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+    }
+
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
+  }, [zoom, panOffset, canvasH, addCustomGuide])
 
   const handleCanvasMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.button !== 0) return
@@ -346,7 +395,46 @@ export function Canvas({ onSetPanel }: CanvasProps) {
         onContextMenu={handleCanvasContextMenu}
         onClick={closeContextMenu}
       >
-        {/* Rulers will be added in Plan 02 — leave a comment placeholder */}
+        {/* Rulers */}
+        <RulerCorner />
+        <Ruler
+          orientation="horizontal"
+          zoom={zoom}
+          panOffset={panOffset}
+          length={viewportSize.width}
+          onGuideStart={handleGuideStart}
+        />
+        <Ruler
+          orientation="vertical"
+          zoom={zoom}
+          panOffset={panOffset}
+          length={viewportSize.height}
+          onGuideStart={handleGuideStart}
+        />
+
+        {/* Drag guide preview line */}
+        {dragGuide && (
+          <div style={{
+            position: 'absolute',
+            ...(dragGuide.orientation === 'horizontal'
+              ? {
+                  top: dragGuide.screenPos - (viewportRef.current?.getBoundingClientRect()?.top ?? 0),
+                  left: 20,
+                  width: '100%',
+                  height: 1,
+                }
+              : {
+                  left: dragGuide.screenPos - (viewportRef.current?.getBoundingClientRect()?.left ?? 0),
+                  top: 20,
+                  width: 1,
+                  height: '100%',
+                }),
+            background: '#00BFFF',
+            opacity: 0.9,
+            pointerEvents: 'none',
+            zIndex: 9995,
+          }} />
+        )}
 
         {/* Pan/zoom transform container */}
         <div style={{
