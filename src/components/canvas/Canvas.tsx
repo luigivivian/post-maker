@@ -11,6 +11,7 @@ import { AlignToolbar } from './AlignToolbar'
 import { SlideBar } from './SlideBar'
 import { ZoomToolbar } from './ZoomToolbar'
 import { Ruler, RulerCorner } from './Ruler'
+import { CustomGuides } from './CustomGuides'
 import { useSmartGuides } from '@/hooks/useSmartGuides'
 import type { GradientPreset, PatternPreset, CanvasElement } from '@/types/editor'
 import type { GuideLine } from '@/hooks/useSmartGuides'
@@ -472,6 +473,9 @@ export function Canvas({ onSetPanel }: CanvasProps) {
 
             {/* Grid overlay */}
             <GridOverlay width={CANVAS_BASE_SIZE} height={canvasH} gridSize={gridSize} visible={showGrid} />
+
+            {/* Custom guides (cyan dashed lines, double-click to delete) */}
+            <CustomGuides canvasWidth={CANVAS_BASE_SIZE} canvasHeight={canvasH} />
 
             {elements.map((el) => (
               <DraggableElement
