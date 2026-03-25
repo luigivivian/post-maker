@@ -43,7 +43,7 @@ Declared values (multiples of 4 only):
 | 3xl | 64px | Not used in this phase |
 
 Exceptions:
-- Floating toolbar: 6px vertical padding (between xs=4 and sm=8) — matches existing panel item compactness and avoids oversized overlay on small text elements
+- Floating toolbar: 8px vertical padding (sm token) — total toolbar height is 48px (32px icon button + 8px top + 8px bottom)
 - Font list item height: 44px minimum — touch target requirement for font selection rows
 - Sidebar icon buttons: 40px × 40px — matches existing `IconButton` size="lg" spec
 - "Texto Curvo" section slider and shape selector: 36px row height — consistent with existing Slider/ToggleButton patterns in properties panels
@@ -57,14 +57,16 @@ UI chrome uses Inter only. These sizes apply to panel labels, toolbar text, and 
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Body | 13px | 400 | 1.5 |
-| Label | 11px | 500 | 1.4 |
+| Label | 11px | 400 | 1.4 |
 | Heading (panel section headers) | 12px | 600 | 1.4 |
 | Font preview (in FontsPanel list) | 20px | 400 | 1.2 |
 
 Notes:
-- Font preview row renders each font name in its own typeface at 20px weight 400 — sufficient to distinguish letterform personality without requiring large layout
-- "Mixed" indicator text in floating toolbar: 11px weight 400, color var(--text-tertiary) — visually recedes behind active state
-- Category tab labels: 11px weight 500
+- Only two weights are used: 400 (regular) and 600 (semibold). Weight 500 is not used anywhere in this phase.
+- Label (11px) uses weight 400 — including the "Mixed" indicator text in floating toolbar (color var(--text-tertiary)) and all panel labels.
+- Category tab labels use 11px weight 400; the active tab is distinguished by color (var(--accent)) and border-bottom only, not by weight.
+- Font preview row renders each font name in its own typeface at 20px weight 400 — sufficient to distinguish letterform personality without requiring large layout.
+- Heading (12px weight 600) applies to section headers: "RECENTES", "FONTES", "TEXTO CURVO", and other panel section titles.
 - Source: Body/Label/Heading sizes inferred from existing panel patterns (ToggleButton uses 12px, Label component uses 11-12px range). Font preview size is this phase's own addition.
 
 ---
@@ -103,10 +105,10 @@ Location: `src/components/canvas/FloatingRichToolbar.tsx`
 Visual spec:
 - Background: var(--bg-elevated), border-radius: var(--radius-lg) = 12px, box-shadow: var(--shadow-md)
 - Border: 1px solid var(--border-secondary)
-- Padding: 6px 8px
+- Padding: 8px 8px (sm token, vertical and horizontal)
 - Gap between button groups: 8px, with a 1px vertical divider (var(--border-primary)) between groups
-- Total height: 40px (icon buttons are size="md" = 32px + 4px top + 4px bottom padding)
-- Positioned 8px above the selection bounding box; if selection is within 52px of viewport top, flip to 8px below
+- Total height: 48px (icon buttons are size="md" = 32px + 8px top + 8px bottom padding)
+- Positioned 8px above the selection bounding box; if selection is within 56px of viewport top, flip to 8px below
 - Animation: fadeInScale (0.1s, already defined in globals.css)
 - Z-index: 200 (above canvas content, below modals)
 
@@ -129,10 +131,10 @@ Visual spec:
 - Width: inherits from PanelContainer (240px based on existing pattern)
 - Background: var(--bg-secondary)
 - Top section: search input (full width, 36px height, var(--bg-tertiary) background, var(--radius-md) radius, Lucide `Search` icon 14px at left, 8px left padding, placeholder "Buscar fontes...")
-- Category tabs: single scrollable row, 5 tabs (Todos, Sans-Serif, Serif, Display, Script, Mono), each 11px 500 weight, 20px horizontal padding, 32px height, no fill background — active tab gets border-bottom 2px solid var(--accent) + color: var(--accent)
-- Recent section header: 11px 600 weight var(--text-tertiary) uppercase, "RECENTES", hidden when recent list is empty
+- Category tabs: single scrollable row, 6 tabs (Todos, Sans-Serif, Serif, Display, Script, Mono), each 11px weight 400, 20px horizontal padding, 32px height, no fill background — active tab gets border-bottom 2px solid var(--accent) + color: var(--accent)
+- Recent section header: 12px weight 600 var(--text-tertiary) uppercase, "RECENTES", hidden when recent list is empty
 - Recent list: up to 8 items, same row height as font list (44px)
-- Font list: virtualized scroll (use standard overflow-y: auto with CSS contain for now, full virtualization deferred); each row 44px height, font name rendered in its own typeface at 20px, secondary label showing category at 11px var(--text-tertiary) on the right
+- Font list: virtualized scroll (use standard overflow-y: auto with CSS contain for now, full virtualization deferred); each row 44px height, font name rendered in its own typeface at 20px weight 400, secondary label showing category at 11px weight 400 var(--text-tertiary) on the right
 - Selected font row: background var(--accent-bg), left border 2px solid var(--accent)
 - Loading state per row: pulse animation (already in globals.css) on font name text while FontFace loads
 - No empty state needed for "Todos" tab; search empty state: "Nenhuma fonte encontrada para '{query}'" (see Copywriting)
@@ -142,8 +144,8 @@ Visual spec:
 Location: inside existing `src/components/panels/` properties panel component
 
 Visual spec:
-- Section header: 11px 600 weight var(--text-tertiary), "TEXTO CURVO", with a toggle switch (using existing `ToggleButton` pattern) to enable/disable
-- Shape selector: row of 3 `IconButton` size="md" with SVG icons — arc (single curve), circle (full circle), wave (S-curve); active state uses accent
+- Section header: 12px weight 600 var(--text-tertiary), "TEXTO CURVO", with a toggle switch (using existing `ToggleButton` pattern) to enable/disable
+- Shape selector: row of 3 `IconButton` size="md" with SVG icons — arc (single curve), circle (full circle), wave (S-curve); active state uses accent; each button must carry the explicit aria-label and matching tooltip specified in the Accessibility section
 - Radius slider: existing `Slider` component, label "Raio", range 50–400, default 200
 - Direction toggle: two `ToggleButton` components — "Horário" (CW) and "Anti-Horário" (CCW), flex row, each takes 50% width
 - Disabled state: when textPath is off, all controls are opacity 0.4 and pointer-events none
@@ -192,9 +194,9 @@ All UI copy in Portuguese Brazilian, consistent with CLAUDE.md convention.
 | Floating toolbar color picker label | "Cor do texto" |
 | Floating toolbar mixed state indicator | "—" (em dash, displayed inside the button) |
 | Texto Curvo toggle label | "Texto Curvo" |
-| Texto Curvo shape Arc | "Arco" |
-| Texto Curvo shape Circle | "Círculo" |
-| Texto Curvo shape Wave | "Onda" |
+| Texto Curvo shape Arc aria-label / tooltip | "Arco" |
+| Texto Curvo shape Circle aria-label / tooltip | "Círculo" |
+| Texto Curvo shape Wave aria-label / tooltip | "Onda" |
 | Texto Curvo radius label | "Raio" |
 | Texto Curvo direction CW | "Horário" |
 | Texto Curvo direction CCW | "Anti-Horário" |
@@ -213,6 +215,10 @@ All UI copy in Portuguese Brazilian, consistent with CLAUDE.md convention.
 - Search input: `aria-label="Buscar fontes"`
 - Category tabs: `role="tab"`, `aria-selected`, wrapped in `role="tablist"`
 - Floating toolbar: `role="toolbar"`, `aria-label="Formatação de texto"`, `aria-controls` pointing to the inline editor element
+- Texto Curvo shape selector — Arc button: `aria-label="Arco"`, tooltip text "Arco"
+- Texto Curvo shape selector — Circle button: `aria-label="Círculo"`, tooltip text "Círculo"
+- Texto Curvo shape selector — Wave button: `aria-label="Onda"`, tooltip text "Onda"
+- Texto Curvo shape selector buttons: `aria-pressed={active}` to reflect selected shape state
 
 ---
 
@@ -249,6 +255,9 @@ No third-party registries. All components are hand-rolled following the existing
 | Lucide React icon library | CLAUDE.md + Sidebar.tsx |
 | Portuguese Brazilian UI copy | CLAUDE.md |
 | No shadcn (no components.json found) | codebase scan |
+| Typography: weight 500 removed, Label reassigned to weight 400 | checker revision 2026-03-24 |
+| Floating toolbar vertical padding corrected from 6px to 8px (sm) | checker revision 2026-03-24 |
+| Texto Curvo shape buttons: explicit aria-label + tooltip specs added | checker revision 2026-03-24 |
 
 ---
 
