@@ -31,11 +31,7 @@ function addToRecent(prev: string[], fontName: string): string[] {
 }
 
 export function FontsPanel() {
-  const { selectedId, elements, updateElement } = useEditorStore(s => ({
-    selectedId: s.selectedId,
-    elements: s.elements,
-    updateElement: s.updateElement,
-  }))
+  const { selectedId, elements, updateElement } = useEditorStore()
 
   const [search, setSearch] = useState('')
   const [activeCategory, setActiveCategory] = useState<FontCategoryId>('all')
